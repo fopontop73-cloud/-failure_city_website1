@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مدينة الفشل | City of Failure</title>
+  <meta name="description" content="غلاف تفاعلي لرواية مدينة الفشل" />
+  <style>
+    :root{
+      --bg:#07070a;
+      --ink:#f4f1ea;
+      --muted:#b9b3a6;
+      --accent:#d6b36a;
+      --shadow: rgba(0,0,0,.55);
+      --paper:#f1e6d0;
+      --paper2:#e6d6b9;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial;
+      background: radial-gradient(1200px 600px at 70% 20%, #171423 0%, var(--bg) 55%);
+      color:var(--ink);
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+      overflow:hidden;
+    }
+
+    /* subtle floating dust */
+    .dust{
+      position:fixed; inset:0;
+      pointer-events:none;
+      opacity:.12;
+      background-image:
+        radial-gradient(circle at 20% 30%, #fff 0 1px, transparent 2px),
+        radial-gradient(circle at 70% 20%, #fff 0 1px, transparent 2px),
+        radial-gradient(circle at 60% 80%, #fff 0 1px, transparent 2px),
+        radial-gradient(circle at 30% 70%, #fff 0 1px, transparent 2px);
+      background-size: 420px 420px;
+      animation: drift 18s linear infinite;
+    }
+    @keyframes drift{
+      from{ transform: translate3d(0,0,0) }
+      to{ transform: translate3d(-420px, -420px, 0) }
+    }
+
+    .wrap{
+      width:min(980px, 100%);
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:28px;
+      align-items:center;
+    }
+    @media (max-width: 860px){
+      .wrap{ grid-template-columns: 1fr; }
+    }
+
+    .copy{
+      padding:10px;
+    }
+    .badge{
+      display:inline-flex;
+      gap:10px;
+      align-items:center;
+      padding:10px 14px;
+      border:1px solid rgba(255,255,255,.14);
+      border-radius:999px;
+      background: rgba(255,255,255,.04);
+      box-shadow: 0 14px 40px var(--shadow);
+      backdrop-filter: blur(10px);
+      color:var(--muted);
+      font-size:14px;
+    }
+    .dot{
+      width:8px; height:8px;
+      border-radius:50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(214,179,106,.12);
+    }
+
+    h1{
+      margin:18px 0 10px;
+      font-size: clamp(34px, 5vw, 56px);
+      letter-spacing:.2px;
+      line-height:1.05;
+    }
+    .sub{
+      margin:0 0 18px;
+      color:var(--muted);
+      font-size: clamp(15px, 2vw, 18px);
+      line-height:1.8;
+    }
+
+    .ctaRow{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      align-items:center;
+      margin-top:14px;
+    }
+
+    button{
+      appearance:none;
+      border:0;
+      cursor:pointer;
+      font-weight:700;
+      border-radius:16px;
+      padding:14px 18px;
+      font-size:16px;
+      transition: transform .15s ease, filter .15s ease;
+    }
+    button:active{ transform: translateY(1px) scale(.99); }
+
+    .enter{
+      background: linear-gradient(135deg, #e2c27a, #b8903d);
+      color:#1a1207;
+      box-shadow: 0 18px 45px rgba(214,179,106,.25);
+    }
+    .enter:hover{ filter: brightness(1.04); }
+
+    .mute{
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.14);
+      color: var(--ink);
+    }
+
+    .hint{
+      font-size:13px;
+      color: rgba(244,241,234,.72);
+      margin-top:10px;
+    }
+
+    /* Book cover */
+    .stage{
+      perspective: 1300px;
+      display:flex;
+      justify-content:center;
+    }
+
+    .book{
+      width:min(380px, 92vw);
+      aspect-ratio: 3 / 4;
+      position:relative;
+      transform-style: preserve-3d;
+      filter: drop-shadow(0 30px 60px rgba(0,0,0,.55));
+    }
+
+    .cover{
+      position:absolute; inset:0;
+      border-radius: 22px;
+      background:
+        radial-gradient(800px 400px at 30% 20%, rgba(255,255,255,.10), transparent 55%),
+        linear-gradient(135deg, #0c0b10, #0b0a0d);
+      border: 1px solid rgba(255,255,255,.12);
+      overflow:hidden;
+    }
+
+    .cover::before{
+      content:"";
+      position:absolute; inset:-40px;
+      background:
+        radial-gradient(circle at 30% 20%, rgba(214,179,106,.22), transparent 45%),
+        radial-gradient(circle at 70% 70%, rgba(160,120,255,.10), transparent 50%);
+      transform: rotate(-10deg);
+      opacity:.85;
+    }
+
+    .coverInner{
+      position:absolute; inset:0;
+      padding:26px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      z-index:2;
+    }
+
+    .title{
+      text-align:center;
+      margin-top:10px;
+    }
+    .title .t1{
+      font-size: 18px;
+      letter-spacing: 1px;
+      color: rgba(244,241,234,.75);
+    }
+    .title .t2{
+      font-size: 44px;
+      font-weight: 900;
+      margin-top:8px;
+      color: var(--ink);
+      text-shadow: 0 18px 40px rgba(0,0,0,.55);
+    }
+
+    .sig{
+      display:flex;
+      justify-content:space-between;
+      align-items:end;
+      gap:10px;
+      color: rgba(244,241,234,.7);
+      font-size: 13px;
+    }
+
+    .mark{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 10px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      backdrop-filter: blur(10px);
+    }
+
+    /* Page flip */
+    .page{
+      position:absolute;
+      inset:0;
+      border-radius:22px;
+      background: linear-gradient(135deg, var(--paper), var(--paper2));
+      transform-origin: right center;
+      transform: translateZ(-1px) rotateY(0deg);
+      opacity:0;
+      pointer-events:none;
+    }
+
+    .page::after{
+      content:"";
+      position:absolute; inset:0;
+      background: linear-gradient(90deg, rgba(0,0,0,.10), transparent 22%, transparent 78%, rgba(0,0,0,.12));
+      border-radius:22px;
+      mix-blend-mode:multiply;
+      opacity:.45;
+    }
+
+    .opening .page{
+      opacity:1;
+      animation: flip 920ms ease-in-out forwards;
+    }
+
+    @keyframes flip{
+      0%{ transform: translateZ(2px) rotateY(0deg); }
+      45%{ transform: translateZ(2px) rotateY(-70deg); }
+      100%{ transform: translateZ(2px) rotateY(-160deg); opacity:0; }
+    }
+
+    .opening .cover{
+      animation: coverTilt 920ms ease-in-out forwards;
+    }
+
+    @keyframes coverTilt{
+      0%{ transform: rotateY(0deg); }
+      100%{ transform: rotateY(-8deg); }
+    }
+
+    /* Tiny shake on start */
+    .shake{
+      animation: shake .35s ease-in-out 1;
+    }
+    @keyframes shake{
+      0%{ transform: translateX(0) }
+      25%{ transform: translateX(-2px) }
+      50%{ transform: translateX(2px) }
+      75%{ transform: translateX(-1px) }
+      100%{ transform: translateX(0) }
+    }
+
+    /* footer */
+    .small{
+      margin-top: 10px;
+      color: rgba(244,241,234,.55);
+      font-size: 12px;
+      line-height:1.7;
+    }
+
+    a{ color: var(--accent); text-decoration:none; }
+    a:hover{ text-decoration:underline; }
+  </style>
+</head>
+<body>
+  <div class="dust"></div>
+
+  <div class="wrap">
+    <div class="copy">
+      <div class="badge"><span class="dot"></span> تجربة تفاعلية للرواية — نسخة الموقع</div>
+      <h1>مدينة الفشل</h1>
+      <p class="sub">
+        هنا… لا يهاجمك الوحش بأسنانه.
+        <br />
+        يهاجمك <b>بمنطقك</b>… وبالراحة… وبالتقليد… وبالوقت.
+      </p>
+
+      <div class="ctaRow">
+        <button class="enter" id="enterBtn">الدخول إلى المغارة</button>
+        <button class="mute" id="muteBtn" title="تشغيل/كتم الأصوات">🔊 الصوت: تشغيل</button>
+      </div>
+
+      <div class="hint">💡 نصيحة: الصوت مكتوم وهادئ… علشان يبقى سينمائي مش مزعج.</div>
+      <div class="small">
+        بعد الدخول ستظهر الوحوش الـ 12 بالترتيب.
+        <br />
+        (لو المتصفح منع الصوت تلقائيًا… الضغط على الزر سيحل المشكلة.)
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="book" id="book">
+        <div class="cover">
+          <div class="coverInner">
+            <div class="title">
+              <div class="t1">رواية</div>
+              <div class="t2">مدينة الفشل</div>
+            </div>
+
+            <div class="sig">
+              <div class="mark">🜂 <span>ملحمة مواجهة الوحوش الـ 12</span></div>
+              <div class="mark">✍️ <span>حسن حجازي</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="page"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Audio (put your files in /assets) -->
+  <audio id="paperAudio" preload="auto">
+    <source src="assets/paper.mp3" type="audio/mpeg" />
+  </audio>
+
+  <audio id="monsterAudio" preload="auto">
+    <source src="assets/monster-muffled.mp3" type="audio/mpeg" />
+  </audio>
+
+  <script>
+    // ====== CONFIG ======
+    const NEXT_PAGE = "home.html"; // change if needed
+
+    // ====== ELEMENTS ======
+    const book = document.getElementById('book');
+    const enterBtn = document.getElementById('enterBtn');
+    const muteBtn = document.getElementById('muteBtn');
+    const paperAudio = document.getElementById('paperAudio');
+    const monsterAudio = document.getElementById('monsterAudio');
+
+    // ====== SOUND STATE ======
+    // Default: sound ON
+    let soundOn = sessionStorage.getItem('cof_sound') !== 'off';
+
+    function syncMuteUI(){
+      muteBtn.textContent = soundOn ? '🔊 الصوت: تشغيل' : '🔇 الصوت: كتم';
+    }
+
+    function safePlay(audio){
+      if(!soundOn) return;
+      try{
+        audio.currentTime = 0;
+        audio.play().catch(()=>{});
+      } catch(e){}
+    }
+
+    // Gentle volumes
+    paperAudio.volume = 0.45;
+    monsterAudio.volume = 0.25;
+
+    syncMuteUI();
+
+    muteBtn.addEventListener('click', ()=>{
+      soundOn = !soundOn;
+      sessionStorage.setItem('cof_sound', soundOn ? 'on' : 'off');
+      syncMuteUI();
+    });
+
+    // ====== ENTER FLOW ======
+    enterBtn.addEventListener('click', ()=>{
+      // Prevent double click
+      enterBtn.disabled = true;
+      enterBtn.style.opacity = .85;
+
+      // Start animation
+      book.classList.add('opening');
+      book.classList.add('shake');
+
+      // Paper flip sound
+      safePlay(paperAudio);
+
+      // Then: a VERY soft muffled monster breath/cry
+      setTimeout(()=> safePlay(monsterAudio), 520);
+
+      // Go to home
+      setTimeout(()=>{
+        window.location.href = NEXT_PAGE;
+      }, 980);
+    });
+  </script>
+</body>
+</html>
